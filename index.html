@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日午间 AI 小课堂 · 课程目录</title>
+<style>
+:root{--bg:#fbfaf6;--fg:#1a1a1a;--muted:#555;--faint:#777;--rule:#c9c4b8;--subtle:#e3dfd5;--link:#1a1a1a;--code-bg:#f0ede4;--code-fg:#2b2b2b;--accent:#8a3b12;}
+@media (prefers-color-scheme: dark){:root{--bg:#151515;--fg:#e8e6e1;--muted:#aaa;--faint:#8f8f8f;--rule:#3a3a3a;--subtle:#2a2a2a;--link:#e8e6e1;--code-bg:#242424;--code-fg:#e6e1d6;--accent:#e0a070;}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;line-height:1.8;font-size:16px}
+.page{max-width:52rem;margin:0 auto;padding:1.25rem 1.1rem 3rem}
+body.home .page{max-width:64rem}
+.serif{font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif}
+.rule-double{border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);height:5px}
+.rule-thick{border-top:2px solid var(--fg)}
+.rule-thin{border-top:1px solid var(--rule)}
+.nameplate{font-size:clamp(1.9rem,6vw,3.4rem);font-weight:600;line-height:1.2;letter-spacing:.14em;text-align:center;padding:1.05rem .14em 0.85rem 0;margin:0}
+.nameplate a{text-decoration:none;color:inherit}
+.dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font-size:.85rem;color:var(--muted);padding:.5rem 0}
+.motto{font-size:.85rem;color:var(--faint);text-align:center;padding:.45rem 0;letter-spacing:.08em}
+.intro{color:var(--muted);margin:1.1rem 0 0;text-align:justify}
+.dept{font-size:1rem;font-weight:600;letter-spacing:.18em;text-align:center;margin:1.9rem 0 1rem;padding:.45rem 0;border-top:2px solid var(--fg);border-bottom:1px solid var(--rule)}
+a{color:var(--link);text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{padding:.95rem 0;border-bottom:1px solid var(--subtle)}
+.archive .meta{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:center}
+.archive .t{font-size:1.15rem;font-weight:600;line-height:1.5;margin:.2rem 0 .25rem}
+.archive .t a{text-decoration:none}
+.archive .t a:hover{text-decoration:underline}
+.archive .s{color:var(--muted);font-size:.93rem}
+.badge{display:inline-block;border:1px solid var(--rule);border-radius:3px;padding:0 .45em;font-size:.8rem;color:var(--muted);line-height:1.6}
+.latest{border:1px solid var(--rule);padding:1rem 1.1rem;margin-top:.4rem}
+.latest .k{font-size:.8rem;letter-spacing:.15em;color:var(--accent);font-weight:600}
+.plan h3{font-size:1rem;margin:1.1rem 0 .4rem;letter-spacing:.04em}
+.plan ul{margin:.2rem 0 .6rem;padding-left:1.3rem}
+.plan li{margin:.25rem 0}
+.plan .id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;color:var(--muted);margin-right:.35em}
+article.lesson{font-size:1.04rem}
+.lesson h1.title{font-size:clamp(1.45rem,4.2vw,2.05rem);line-height:1.4;margin:1.4rem 0 .4rem;font-weight:600}
+.lesson .lmeta{font-size:.88rem;color:var(--muted);margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid var(--subtle)}
+.lesson p{margin:0 0 1rem;text-align:justify}
+.lesson h2{font-size:1.25rem;margin:1.8rem 0 .7rem;padding-bottom:.3rem;border-bottom:1px solid var(--subtle)}
+.lesson h3{font-size:1.1rem;margin:1.4rem 0 .6rem}
+.lesson ul,.lesson ol{padding-left:1.5rem;margin:0 0 1rem}
+.lesson li{margin:.45rem 0}
+.lesson blockquote{margin:0 0 1rem;padding:.2rem 1rem;border-left:3px solid var(--rule);color:var(--muted)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em;background:var(--code-bg);color:var(--code-fg);padding:.08em .38em;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code-bg);color:var(--code-fg);padding:.85rem 1rem;border-radius:6px;overflow-x:auto;line-height:1.55;margin:0 0 1rem;border:1px solid var(--subtle)}
+pre code{background:none;padding:0;font-size:.86rem;overflow-wrap:normal;white-space:pre}
+.math{font-family:"Times New Roman","STIX Two Math",serif;font-style:italic;white-space:nowrap}
+.math sup,.math sub{font-style:normal;font-size:.75em}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:.6rem;align-items:start;margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.92rem}
+.nav .prev{text-align:left}.nav .next{text-align:right}.nav .home-link{text-align:center;white-space:nowrap}
+.nav .lbl{display:block;font-size:.78rem;color:var(--faint)}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline}
+.foot{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:.75rem}
+.foot a{color:var(--muted)}
+@media (max-width:560px){body{font-size:15.5px}.page{padding:1rem .9rem 2.5rem}.nav{grid-template-columns:1fr 1fr}.nav .home-link{grid-column:1 / -1;grid-row:1;margin-bottom:.3rem}.lesson p{text-align:left}}
+</style>
+</head>
+<body id="top" class="home">
+<div class="page">
+<header id="masthead">
+<div class="rule-double"></div>
+<h1 class="nameplate serif">每日午间 AI 小课堂</h1>
+<div class="rule-thick"></div>
+<div class="dateline"><span>共 4 期</span><span>课程目录</span><span>北京时间（UTC+8）</span></div>
+<div class="rule-thin"></div>
+<div class="motto">每天中午，一个深水区知识点</div>
+<div class="rule-double"></div>
+</header>
+<p class="intro">每天中午一期，每期讲透一个深水区知识点：聚焦 Agent 前端与桌面端架构、Agent 内部引擎、二方/三方 Agent 集成与 ADE 工具链、Browser Use、Computer Use 与 Personal Agent，侧重架构设计、协议细节、底层机制、踩坑与工程取舍。</p>
+<h2 class="dept">最新一期</h2>
+<div class="latest"><div class="k">午间 AI 进阶小课堂 · 第 4 期</div><div class="archive"><div class="t serif"><a href="lessons/L04.html">L04 · 长任务断点续跑与幂等性：Tool 执行中途崩溃时的 WAL 状态机与副作用防护</a></div><div class="meta">2026年12月25日星期五</div><div class="s">拆解崩溃空窗期导致的重复副作用与孤儿 tool_use；提出 PENDING → DISPATCHED → EXECUTED → COMMITTED 的 WAL 状态机；给出按副作用三级分类与对账、Step 级快照闭合、长耗时工具用异步 job_id 解耦三条做法。</div></div></div>
+<h2 class="dept">已发布课程</h2><ul class="archive">
+<li><div class="meta"><span class="badge">第 4 期</span><span class="badge">L04</span><span>2026年12月25日星期五</span></div><div class="t serif"><a href="lessons/L04.html">长任务断点续跑与幂等性：Tool 执行中途崩溃时的 WAL 状态机与副作用防护</a></div><div class="s">拆解崩溃空窗期导致的重复副作用与孤儿 tool_use；提出 PENDING → DISPATCHED → EXECUTED → COMMITTED 的 WAL 状态机；给出按副作用三级分类与对账、Step 级快照闭合、长耗时工具用异步 job_id 解耦三条做法。</div></li>
+<li><div class="meta"><span class="badge">第 3 期</span><span class="badge">L03</span><span>2026年12月24日星期四</span></div><div class="t serif"><a href="lessons/L03.html">Prefix Cache 命中率工程——如何避免多轮 Tool Loop 隐性击穿 KV Cache</a></div><div class="s">拆解 Tools → System → Messages 的严格前缀匹配机制；定位动态改 tools、System 夹带易变状态、逐轮滑窗裁剪三大隐性击穿源；给出按稳定度分层加尾部注入、元工具延迟加载、低频批量压缩三条做法。</div></li>
+<li><div class="meta"><span class="badge">第 2 期</span><span class="badge">L02</span><span>2026年12月23日星期三</span></div><div class="t serif"><a href="lessons/L02.html">Agent 增量事件流协议与前端确定性状态机</a></div><div class="s">用带 seq 的 Block 生命周期事件归一多模型与异构 Agent 协议；原始增量与派生渲染解耦；靠 last_seq 加 Snapshot 让断线、审批挂起后确定性收敛；高频流按帧合批渲染、按块节流落盘。</div></li>
+<li><div class="meta"><span class="badge">第 1 期</span><span class="badge">L01</span><span>2026年12月23日星期三</span></div><div class="t serif"><a href="lessons/L01.html">LLM 的本质：无状态的“下一个 Token 预测器”</a></div><div class="s">大模型本身不保存记忆，每轮都把历史消息、System Prompt 和工具结果重新读一遍；由此引出状态持久化、上下文体积增长与 Prefix Cache 失效三个工程影响。</div></li>
+</ul>
+<h2 class="dept">后续进阶主线预告</h2><div class="plan">
+<h3>模块一：Agent 协议层与前后端/桌面端架构</h3><ul>
+<li><span class="id">L05</span>桌面端 Agent 进程拓扑——Local Daemon + Webview vs 云端沙箱，IPC 吞吐、本地终端/文件桥接与断网降级</li>
+</ul>
+<h3>模块二：二方/三方 Agent 集成、MCP 与 ADE 工具链</h3><ul>
+<li><span class="id">L06</span>MCP 生产级踩坑——Tool Bloat（工具爆炸）下的动态发现/延迟加载，以及 Schema 设计对 Tool Call 准确率的真实影响</li>
+<li><span class="id">L07</span>二方/三方异构 Agent 接入（A2A / 委派编排）——上下文裁剪边界、流式事件透传、鉴权隔离与分布式 Trace 归因</li>
+<li><span class="id">L08</span>ADE（Agent Development Environment）核心设计——Trajectory 回放、确定性 Tool Mock 层与 Prompt/策略 Diff 调试</li>
+<li><span class="id">L09</span>Human-in-the-Loop 审批流与策略引擎——同步阻塞 vs 异步挂起、批量审批聚合、以及基于分类器的动态风险分级</li>
+</ul>
+<h3>模块三：Agent 内部上下文与执行引擎</h3><ul>
+<li><span class="id">L10</span>Rolling Compaction 与工作记忆分层——压缩时机、不可丢弃锚点（路径/ID/报错）与防止多轮摘要后的“信息漂移”</li>
+<li><span class="id">L11</span>Structured Output 与 Grammar-Constrained Decoding——强约束 Schema 对推理质量的隐性伤害及工程规避方式</li>
+<li><span class="id">L12</span>子 Agent 编排与 Cancellation 传播——上下文隔离 vs 共享的决策边界、并发子任务收敛与用户中断时的全链路级联取消</li>
+</ul>
+<h3>模块四：Browser Use 深度工程</h3><ul>
+<li><span class="id">L13</span>AXTree / DOM 剪枝与 Set-of-Mark（SoM）混合定位——把复杂网页压进几千 Token 且保留 Shadow DOM / iframe 交互语义</li>
+<li><span class="id">L14</span>现代 SPA 动态页面稳定性工程——为什么 Network Idle 不可靠、DOM Mutation 静默检测、动作后状态 Diff 与自愈重试</li>
+<li><span class="id">L15</span>浏览器会话持久化与人机接管（Takeover）——CDP 特征泄露与风控、Profile 隔离、凭证安全填充与无感交接</li>
+</ul>
+<h3>模块五：Computer Use 深度工程</h3><ul>
+<li><span class="id">L16</span>GUI Grounding 与 Action Loop 延迟拆解——单步 2–4 秒瓶颈在哪、截图压缩/区域裁剪与多步动作合并优化</li>
+<li><span class="id">L17</span>跨平台坐标与 DPI/多屏漂移——macOS Retina Logical Pixel vs Windows Per-Monitor DPI 与坐标映射校准</li>
+<li><span class="id">L18</span>OS 无障碍树（macOS AX / Windows UIA）与视觉融合——Hybrid Grounding 的路由策略、性能开销与降级链</li>
+<li><span class="id">L19</span>桌面级执行安全与物理急停（Kill Switch）——应用边界、焦点劫持防护、人工键鼠抢占检测与可审计回放</li>
+</ul>
+<h3>模块六：Personal Agent 长期演进、安全与评测</h3><ul>
+<li><span class="id">L20</span>长期记忆架构（Episodic / Semantic / Procedural）——写入阈值、时间版本冲突消解与防“记忆中毒”</li>
+<li><span class="id">L21</span>事件驱动与主动性（Proactivity）——常驻 Actor 的并发重入控制（后台 Routine 与用户实时输入冲突时的排队/合并）</li>
+<li><span class="id">L22</span>Indirect Prompt Injection 防御体系——数据与指令边界、Capability 最小权限与外发/破坏性动作二次校验</li>
+<li><span class="id">L23</span>Agent 评测与线上可观测——非确定性任务的 Pass@k / Trajectory 评估、工具调用归因与防改版退化</li>
+</ul>
+</div>
+<div class="foot"><span>每日午间 AI 小课堂</span><a href="#top">回到报头</a></div>
+</div>
+</body>
+</html>

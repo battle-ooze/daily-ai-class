@@ -1,0 +1,50 @@
+# 每日午间 AI 小课堂 · 进阶学习主线与进度
+
+> 节奏：每日午间 1 期，每期 1 个深水区核心知识点（400–650 字，2–3 分钟读完）。
+> 难度定位：跳过 101 入门概念，直接面向资深研发/团队负责人视角，聚焦架构设计、协议细节、底层机制、踩坑与工程取舍。
+> 聚焦方向：Agent 前端与桌面端架构、Agent 内部引擎、二方/三方 Agent 集成与 ADE、Browser Use、Computer Use、Personal Agent。
+
+## 知识主线规划
+
+### 模块一：Agent 协议层与前后端/桌面端架构
+- [x] L02：增量事件流协议与前端状态收敛——Text / Thinking / 部分 JSON Tool Call / 审批挂起的统一确定性状态机（AG-UI / Responses / ACP 取舍）
+- [x] L03：Prefix Cache 命中率工程——多轮 Tool Loop 中动态工具注册、历史压缩与缓存锚点设计，如何避免隐性击穿 KV Cache
+- [x] L04：长任务断点续跑与幂等性——Tool 执行中途崩溃或网络重连时的 WAL / Checkpoint 状态机与副作用防护
+- [ ] L05：桌面端 Agent 进程拓扑——Local Daemon + Webview vs 云端沙箱，IPC 吞吐、本地终端/文件桥接与断网降级
+
+### 模块二：二方/三方 Agent 集成、MCP 与 ADE 工具链
+- [ ] L06：MCP 生产级踩坑——Tool Bloat（工具爆炸）下的动态发现/延迟加载，以及 Schema 设计对 Tool Call 准确率的真实影响
+- [ ] L07：二方/三方异构 Agent 接入（A2A / 委派编排）——上下文裁剪边界、流式事件透传、鉴权隔离与分布式 Trace 归因
+- [ ] L08：ADE（Agent Development Environment）核心设计——Trajectory 回放、确定性 Tool Mock 层与 Prompt/策略 Diff 调试
+- [ ] L09：Human-in-the-Loop 审批流与策略引擎——同步阻塞 vs 异步挂起、批量审批聚合、以及基于分类器的动态风险分级
+
+### 模块三：Agent 内部上下文与执行引擎
+- [ ] L10：Rolling Compaction 与工作记忆分层——压缩时机、不可丢弃锚点（路径/ID/报错）与防止多轮摘要后的“信息漂移”
+- [ ] L11：Structured Output 与 Grammar-Constrained Decoding——强约束 Schema 对推理质量的隐性伤害及工程规避方式
+- [ ] L12：子 Agent 编排与 Cancellation 传播——上下文隔离 vs 共享的决策边界、并发子任务收敛与用户中断时的全链路级联取消
+
+### 模块四：Browser Use 深度工程
+- [ ] L13：AXTree / DOM 剪枝与 Set-of-Mark（SoM）混合定位——把复杂网页压进几千 Token 且保留 Shadow DOM / iframe 交互语义
+- [ ] L14：现代 SPA 动态页面稳定性工程——为什么 Network Idle 不可靠、DOM Mutation 静默检测、动作后状态 Diff 与自愈重试
+- [ ] L15：浏览器会话持久化与人机接管（Takeover）——CDP 特征泄露与风控、Profile 隔离、凭证安全填充与无感交接
+
+### 模块五：Computer Use 深度工程
+- [ ] L16：GUI Grounding 与 Action Loop 延迟拆解——单步 2–4 秒瓶颈在哪、截图压缩/区域裁剪与多步动作合并优化
+- [ ] L17：跨平台坐标与 DPI/多屏漂移——macOS Retina Logical Pixel vs Windows Per-Monitor DPI 与坐标映射校准
+- [ ] L18：OS 无障碍树（macOS AX / Windows UIA）与视觉融合——Hybrid Grounding 的路由策略、性能开销与降级链
+- [ ] L19：桌面级执行安全与物理急停（Kill Switch）——应用边界、焦点劫持防护、人工键鼠抢占检测与可审计回放
+
+### 模块六：Personal Agent 长期演进、安全与评测
+- [ ] L20：长期记忆架构（Episodic / Semantic / Procedural）——写入阈值、时间版本冲突消解与防“记忆中毒”
+- [ ] L21：事件驱动与主动性（Proactivity）——常驻 Actor 的并发重入控制（后台 Routine 与用户实时输入冲突时的排队/合并）
+- [ ] L22：Indirect Prompt Injection 防御体系——数据与指令边界、Capability 最小权限与外发/破坏性动作二次校验
+- [ ] L23：Agent 评测与线上可观测——非确定性任务的 Pass@k / Trajectory 评估、工具调用归因与防改版退化
+
+## 已讲记录
+
+| 日期 | 期数 | 编号 | 主题 | 要点摘要 |
+| --- | --- | --- | --- | --- |
+| 2026-12-23 | 第 1 期 | L01 | LLM 的本质：无状态的“下一个 Token 预测器” | （用户反馈偏浅，已自 L02 起全面拉深至架构、协议与工程深水区） |
+| 2026-12-23 | 第 2 期 | L02 | Agent 增量事件流协议与前端确定性状态机 | 用带 seq 的 Block 生命周期事件归一多模型/异构 Agent 协议；rawArgs 与派生渲染解耦；last_seq + Snapshot 保证断线/审批挂起后确定性收敛；高频流按帧合批渲染、按块节流落盘。 |
+| 2026-12-24 | 第 3 期 | L03 | Prefix Cache 命中率工程与 KV Cache 防击穿 | 拆解 Tools→System→Messages 严格前缀匹配机制；定位动态改 tools、System 夹带易变状态、逐轮滑窗裁剪三大隐性击穿源；给出按稳定度分层+尾部注入、元工具延迟加载、低频批量 Compaction 三条工程取舍。 |
+| 2026-12-25 | 第 4 期 | L04 | 长任务断点续跑与幂等性（WAL / Checkpoint 与副作用防护） | 拆解崩溃空窗期导致重复副作用与孤儿 tool_use 问题；提出 PENDING→DISPATCHED→EXECUTED→COMMITTED 两阶段 WAL 状态机；给出按副作用三级分类（pure_read/idempotent_write/non_idempotent）与对账、Step 级快照闭合、长耗时 Tool 异步 job_id 解耦三条工程取舍。 |

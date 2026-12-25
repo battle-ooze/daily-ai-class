@@ -1,0 +1,34 @@
+[
+  {
+    "id": "L04",
+    "number": 4,
+    "date": "2026-12-25",
+    "title": "长任务断点续跑与幂等性：Tool 执行中途崩溃时的 WAL 状态机与副作用防护",
+    "summary": "拆解崩溃空窗期导致的重复副作用与孤儿 tool_use；提出 PENDING → DISPATCHED → EXECUTED → COMMITTED 的 WAL 状态机；给出按副作用三级分类与对账、Step 级快照闭合、长耗时工具用异步 job_id 解耦三条做法。",
+    "path": "lessons/L04.html"
+  },
+  {
+    "id": "L03",
+    "number": 3,
+    "date": "2026-12-24",
+    "title": "Prefix Cache 命中率工程——如何避免多轮 Tool Loop 隐性击穿 KV Cache",
+    "summary": "拆解 Tools → System → Messages 的严格前缀匹配机制；定位动态改 tools、System 夹带易变状态、逐轮滑窗裁剪三大隐性击穿源；给出按稳定度分层加尾部注入、元工具延迟加载、低频批量压缩三条做法。",
+    "path": "lessons/L03.html"
+  },
+  {
+    "id": "L02",
+    "number": 2,
+    "date": "2026-12-23",
+    "title": "Agent 增量事件流协议与前端确定性状态机",
+    "summary": "用带 seq 的 Block 生命周期事件归一多模型与异构 Agent 协议；原始增量与派生渲染解耦；靠 last_seq 加 Snapshot 让断线、审批挂起后确定性收敛；高频流按帧合批渲染、按块节流落盘。",
+    "path": "lessons/L02.html"
+  },
+  {
+    "id": "L01",
+    "number": 1,
+    "date": "2026-12-23",
+    "title": "LLM 的本质：无状态的“下一个 Token 预测器”",
+    "summary": "大模型本身不保存记忆，每轮都把历史消息、System Prompt 和工具结果重新读一遍；由此引出状态持久化、上下文体积增长与 Prefix Cache 失效三个工程影响。",
+    "path": "lessons/L01.html"
+  }
+]
