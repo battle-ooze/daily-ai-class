@@ -1,5 +1,13 @@
 [
   {
+    "id": "L05",
+    "number": 5,
+    "date": "2026-12-26",
+    "title": "桌面端 Agent 进程拓扑：Local Daemon + Webview 与云端沙箱的边界",
+    "summary": "拆解桌面 Agent 把循环、终端和界面塞进同一进程后的卡顿与误杀；对比本地守护进程和云端沙箱；给出执行面与视图分离、IPC 合批背压、本地能力桥接与断网降级三条取舍。",
+    "path": "lessons/L05.html"
+  },
+  {
     "id": "L04",
     "number": 4,
     "date": "2026-12-25",

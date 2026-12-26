@@ -67,24 +67,22 @@ pre code{background:none;padding:0;font-size:.86rem;overflow-wrap:normal;white-s
 <div class="rule-double"></div>
 <h1 class="nameplate serif">每日午间 AI 小课堂</h1>
 <div class="rule-thick"></div>
-<div class="dateline"><span>共 4 期</span><span>课程目录</span><span>北京时间（UTC+8）</span></div>
+<div class="dateline"><span>共 5 期</span><span>课程目录</span><span>北京时间（UTC+8）</span></div>
 <div class="rule-thin"></div>
 <div class="motto">每天中午，一个深水区知识点</div>
 <div class="rule-double"></div>
 </header>
 <p class="intro">每天中午一期，每期讲透一个深水区知识点：聚焦 Agent 前端与桌面端架构、Agent 内部引擎、二方/三方 Agent 集成与 ADE 工具链、Browser Use、Computer Use 与 Personal Agent，侧重架构设计、协议细节、底层机制、踩坑与工程取舍。</p>
 <h2 class="dept">最新一期</h2>
-<div class="latest"><div class="k">午间 AI 进阶小课堂 · 第 4 期</div><div class="archive"><div class="t serif"><a href="lessons/L04.html">L04 · 长任务断点续跑与幂等性：Tool 执行中途崩溃时的 WAL 状态机与副作用防护</a></div><div class="meta">2026年12月25日星期五</div><div class="s">拆解崩溃空窗期导致的重复副作用与孤儿 tool_use；提出 PENDING → DISPATCHED → EXECUTED → COMMITTED 的 WAL 状态机；给出按副作用三级分类与对账、Step 级快照闭合、长耗时工具用异步 job_id 解耦三条做法。</div></div></div>
+<div class="latest"><div class="k">午间 AI 进阶小课堂 · 第 5 期</div><div class="archive"><div class="t serif"><a href="lessons/L05.html">L05 · 桌面端 Agent 进程拓扑：Local Daemon + Webview 与云端沙箱的边界</a></div><div class="meta">2026年12月26日星期六</div><div class="s">拆解桌面 Agent 把循环、终端和界面塞进同一进程后的卡顿与误杀；对比本地守护进程和云端沙箱；给出执行面与视图分离、IPC 合批背压、本地能力桥接与断网降级三条取舍。</div></div></div>
 <h2 class="dept">已发布课程</h2><ul class="archive">
+<li><div class="meta"><span class="badge">第 5 期</span><span class="badge">L05</span><span>2026年12月26日星期六</span></div><div class="t serif"><a href="lessons/L05.html">桌面端 Agent 进程拓扑：Local Daemon + Webview 与云端沙箱的边界</a></div><div class="s">拆解桌面 Agent 把循环、终端和界面塞进同一进程后的卡顿与误杀；对比本地守护进程和云端沙箱；给出执行面与视图分离、IPC 合批背压、本地能力桥接与断网降级三条取舍。</div></li>
 <li><div class="meta"><span class="badge">第 4 期</span><span class="badge">L04</span><span>2026年12月25日星期五</span></div><div class="t serif"><a href="lessons/L04.html">长任务断点续跑与幂等性：Tool 执行中途崩溃时的 WAL 状态机与副作用防护</a></div><div class="s">拆解崩溃空窗期导致的重复副作用与孤儿 tool_use；提出 PENDING → DISPATCHED → EXECUTED → COMMITTED 的 WAL 状态机；给出按副作用三级分类与对账、Step 级快照闭合、长耗时工具用异步 job_id 解耦三条做法。</div></li>
 <li><div class="meta"><span class="badge">第 3 期</span><span class="badge">L03</span><span>2026年12月24日星期四</span></div><div class="t serif"><a href="lessons/L03.html">Prefix Cache 命中率工程——如何避免多轮 Tool Loop 隐性击穿 KV Cache</a></div><div class="s">拆解 Tools → System → Messages 的严格前缀匹配机制；定位动态改 tools、System 夹带易变状态、逐轮滑窗裁剪三大隐性击穿源；给出按稳定度分层加尾部注入、元工具延迟加载、低频批量压缩三条做法。</div></li>
 <li><div class="meta"><span class="badge">第 2 期</span><span class="badge">L02</span><span>2026年12月23日星期三</span></div><div class="t serif"><a href="lessons/L02.html">Agent 增量事件流协议与前端确定性状态机</a></div><div class="s">用带 seq 的 Block 生命周期事件归一多模型与异构 Agent 协议；原始增量与派生渲染解耦；靠 last_seq 加 Snapshot 让断线、审批挂起后确定性收敛；高频流按帧合批渲染、按块节流落盘。</div></li>
 <li><div class="meta"><span class="badge">第 1 期</span><span class="badge">L01</span><span>2026年12月23日星期三</span></div><div class="t serif"><a href="lessons/L01.html">LLM 的本质：无状态的“下一个 Token 预测器”</a></div><div class="s">大模型本身不保存记忆，每轮都把历史消息、System Prompt 和工具结果重新读一遍；由此引出状态持久化、上下文体积增长与 Prefix Cache 失效三个工程影响。</div></li>
 </ul>
 <h2 class="dept">后续进阶主线预告</h2><div class="plan">
-<h3>模块一：Agent 协议层与前后端/桌面端架构</h3><ul>
-<li><span class="id">L05</span>桌面端 Agent 进程拓扑——Local Daemon + Webview vs 云端沙箱，IPC 吞吐、本地终端/文件桥接与断网降级</li>
-</ul>
 <h3>模块二：二方/三方 Agent 集成、MCP 与 ADE 工具链</h3><ul>
 <li><span class="id">L06</span>MCP 生产级踩坑——Tool Bloat（工具爆炸）下的动态发现/延迟加载，以及 Schema 设计对 Tool Call 准确率的真实影响</li>
 <li><span class="id">L07</span>二方/三方异构 Agent 接入（A2A / 委派编排）——上下文裁剪边界、流式事件透传、鉴权隔离与分布式 Trace 归因</li>

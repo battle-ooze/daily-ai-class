@@ -10,7 +10,7 @@
 - [x] L02：增量事件流协议与前端状态收敛——Text / Thinking / 部分 JSON Tool Call / 审批挂起的统一确定性状态机（AG-UI / Responses / ACP 取舍）
 - [x] L03：Prefix Cache 命中率工程——多轮 Tool Loop 中动态工具注册、历史压缩与缓存锚点设计，如何避免隐性击穿 KV Cache
 - [x] L04：长任务断点续跑与幂等性——Tool 执行中途崩溃或网络重连时的 WAL / Checkpoint 状态机与副作用防护
-- [ ] L05：桌面端 Agent 进程拓扑——Local Daemon + Webview vs 云端沙箱，IPC 吞吐、本地终端/文件桥接与断网降级
+- [x] L05：桌面端 Agent 进程拓扑——Local Daemon + Webview vs 云端沙箱，IPC 吞吐、本地终端/文件桥接与断网降级
 
 ### 模块二：二方/三方 Agent 集成、MCP 与 ADE 工具链
 - [ ] L06：MCP 生产级踩坑——Tool Bloat（工具爆炸）下的动态发现/延迟加载，以及 Schema 设计对 Tool Call 准确率的真实影响
@@ -48,3 +48,4 @@
 | 2026-12-23 | 第 2 期 | L02 | Agent 增量事件流协议与前端确定性状态机 | 用带 seq 的 Block 生命周期事件归一多模型/异构 Agent 协议；rawArgs 与派生渲染解耦；last_seq + Snapshot 保证断线/审批挂起后确定性收敛；高频流按帧合批渲染、按块节流落盘。 |
 | 2026-12-24 | 第 3 期 | L03 | Prefix Cache 命中率工程与 KV Cache 防击穿 | 拆解 Tools→System→Messages 严格前缀匹配机制；定位动态改 tools、System 夹带易变状态、逐轮滑窗裁剪三大隐性击穿源；给出按稳定度分层+尾部注入、元工具延迟加载、低频批量 Compaction 三条工程取舍。 |
 | 2026-12-25 | 第 4 期 | L04 | 长任务断点续跑与幂等性（WAL / Checkpoint 与副作用防护） | 拆解崩溃空窗期导致重复副作用与孤儿 tool_use 问题；提出 PENDING→DISPATCHED→EXECUTED→COMMITTED 两阶段 WAL 状态机；给出按副作用三级分类（pure_read/idempotent_write/non_idempotent）与对账、Step 级快照闭合、长耗时 Tool 异步 job_id 解耦三条工程取舍。 |
+| 2026-12-26 | 第 5 期 | L05 | 桌面端 Agent 进程拓扑：Local Daemon + Webview 与云端沙箱的边界 | 拆解把 Loop、PTY 和 Webview 放进同一进程导致的界面卡顿与误杀；对比本地守护进程与云端沙箱的执行边界；给出执行面与视图分离、IPC 合批与背压、本地能力桥接与断网降级三条取舍。 |
