@@ -1,5 +1,13 @@
 [
   {
+    "id": "L06",
+    "number": 6,
+    "date": "2026-12-27",
+    "title": "MCP 生产级踩坑：工具爆炸下的动态发现与 Schema 工程",
+    "summary": "拆解 MCP 接入增多后的 Tool Bloat 与 Prefix Cache 击穿问题，分析 Schema 复杂度对工具调用准确率的真实影响，给出元工具延迟加载、Gateway 意图收敛和 Schema 扁平化三条落地取舍。",
+    "path": "lessons/L06.html"
+  },
+  {
     "id": "L05",
     "number": 5,
     "date": "2026-12-26",

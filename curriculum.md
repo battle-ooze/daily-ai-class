@@ -13,7 +13,7 @@
 - [x] L05：桌面端 Agent 进程拓扑——Local Daemon + Webview vs 云端沙箱，IPC 吞吐、本地终端/文件桥接与断网降级
 
 ### 模块二：二方/三方 Agent 集成、MCP 与 ADE 工具链
-- [ ] L06：MCP 生产级踩坑——Tool Bloat（工具爆炸）下的动态发现/延迟加载，以及 Schema 设计对 Tool Call 准确率的真实影响
+- [x] L06：MCP 生产级踩坑——Tool Bloat（工具爆炸）下的动态发现/延迟加载，以及 Schema 设计对 Tool Call 准确率的真实影响
 - [ ] L07：二方/三方异构 Agent 接入（A2A / 委派编排）——上下文裁剪边界、流式事件透传、鉴权隔离与分布式 Trace 归因
 - [ ] L08：ADE（Agent Development Environment）核心设计——Trajectory 回放、确定性 Tool Mock 层与 Prompt/策略 Diff 调试
 - [ ] L09：Human-in-the-Loop 审批流与策略引擎——同步阻塞 vs 异步挂起、批量审批聚合、以及基于分类器的动态风险分级
@@ -49,3 +49,4 @@
 | 2026-12-24 | 第 3 期 | L03 | Prefix Cache 命中率工程与 KV Cache 防击穿 | 拆解 Tools→System→Messages 严格前缀匹配机制；定位动态改 tools、System 夹带易变状态、逐轮滑窗裁剪三大隐性击穿源；给出按稳定度分层+尾部注入、元工具延迟加载、低频批量 Compaction 三条工程取舍。 |
 | 2026-12-25 | 第 4 期 | L04 | 长任务断点续跑与幂等性（WAL / Checkpoint 与副作用防护） | 拆解崩溃空窗期导致重复副作用与孤儿 tool_use 问题；提出 PENDING→DISPATCHED→EXECUTED→COMMITTED 两阶段 WAL 状态机；给出按副作用三级分类（pure_read/idempotent_write/non_idempotent）与对账、Step 级快照闭合、长耗时 Tool 异步 job_id 解耦三条工程取舍。 |
 | 2026-12-26 | 第 5 期 | L05 | 桌面端 Agent 进程拓扑：Local Daemon + Webview 与云端沙箱的边界 | 拆解把 Loop、PTY 和 Webview 放进同一进程导致的界面卡顿与误杀；对比本地守护进程与云端沙箱的执行边界；给出执行面与视图分离、IPC 合批与背压、本地能力桥接与断网降级三条取舍。 |
+| 2026-12-27 | 第 6 期 | L06 | MCP 生产级踩坑：工具爆炸下的动态发现与 Schema 工程 | 拆解 MCP 工具爆炸导致的选型准确率塌陷与 Prefix Cache 击穿，分析嵌套/oneOf Schema 对解码的影响；给出元工具延迟加载、宿主/网关层意图收敛、Schema 扁平化与返回体裁剪三条工程取舍。 |

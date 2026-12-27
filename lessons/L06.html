@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L06 MCP 生产级踩坑：工具爆炸下的动态发现与 Schema 工程｜每日午间 AI 小课堂</title>
+<style>
+:root{--bg:#fbfaf6;--fg:#1a1a1a;--muted:#555;--faint:#777;--rule:#c9c4b8;--subtle:#e3dfd5;--link:#1a1a1a;--code-bg:#f0ede4;--code-fg:#2b2b2b;--accent:#8a3b12;}
+@media (prefers-color-scheme: dark){:root{--bg:#151515;--fg:#e8e6e1;--muted:#aaa;--faint:#8f8f8f;--rule:#3a3a3a;--subtle:#2a2a2a;--link:#e8e6e1;--code-bg:#242424;--code-fg:#e6e1d6;--accent:#e0a070;}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;line-height:1.8;font-size:16px}
+.page{max-width:52rem;margin:0 auto;padding:1.25rem 1.1rem 3rem}
+body.home .page{max-width:64rem}
+.serif{font-family:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun",serif}
+.rule-double{border-top:1px solid var(--fg);border-bottom:1px solid var(--fg);height:5px}
+.rule-thick{border-top:2px solid var(--fg)}
+.rule-thin{border-top:1px solid var(--rule)}
+.nameplate{font-size:clamp(1.9rem,6vw,3.4rem);font-weight:600;line-height:1.2;letter-spacing:.14em;text-align:center;padding:1.05rem .14em 0.85rem 0;margin:0}
+.nameplate a{text-decoration:none;color:inherit}
+.dateline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;font-size:.85rem;color:var(--muted);padding:.5rem 0}
+.motto{font-size:.85rem;color:var(--faint);text-align:center;padding:.45rem 0;letter-spacing:.08em}
+.intro{color:var(--muted);margin:1.1rem 0 0;text-align:justify}
+.dept{font-size:1rem;font-weight:600;letter-spacing:.18em;text-align:center;margin:1.9rem 0 1rem;padding:.45rem 0;border-top:2px solid var(--fg);border-bottom:1px solid var(--rule)}
+a{color:var(--link);text-decoration:underline;text-underline-offset:.15em;overflow-wrap:anywhere}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{padding:.95rem 0;border-bottom:1px solid var(--subtle)}
+.archive .meta{font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:center}
+.archive .t{font-size:1.15rem;font-weight:600;line-height:1.5;margin:.2rem 0 .25rem}
+.archive .t a{text-decoration:none}
+.archive .t a:hover{text-decoration:underline}
+.archive .s{color:var(--muted);font-size:.93rem}
+.badge{display:inline-block;border:1px solid var(--rule);border-radius:3px;padding:0 .45em;font-size:.8rem;color:var(--muted);line-height:1.6}
+.latest{border:1px solid var(--rule);padding:1rem 1.1rem;margin-top:.4rem}
+.latest .k{font-size:.8rem;letter-spacing:.15em;color:var(--accent);font-weight:600}
+.plan h3{font-size:1rem;margin:1.1rem 0 .4rem;letter-spacing:.04em}
+.plan ul{margin:.2rem 0 .6rem;padding-left:1.3rem}
+.plan li{margin:.25rem 0}
+.plan .id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;color:var(--muted);margin-right:.35em}
+article.lesson{font-size:1.04rem}
+.lesson h1.title{font-size:clamp(1.45rem,4.2vw,2.05rem);line-height:1.4;margin:1.4rem 0 .4rem;font-weight:600}
+.lesson .lmeta{font-size:.88rem;color:var(--muted);margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid var(--subtle)}
+.lesson p{margin:0 0 1rem;text-align:justify}
+.lesson h2{font-size:1.25rem;margin:1.8rem 0 .7rem;padding-bottom:.3rem;border-bottom:1px solid var(--subtle)}
+.lesson h3{font-size:1.1rem;margin:1.4rem 0 .6rem}
+.lesson ul,.lesson ol{padding-left:1.5rem;margin:0 0 1rem}
+.lesson li{margin:.45rem 0}
+.lesson blockquote{margin:0 0 1rem;padding:.2rem 1rem;border-left:3px solid var(--rule);color:var(--muted)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.88em;background:var(--code-bg);color:var(--code-fg);padding:.08em .38em;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code-bg);color:var(--code-fg);padding:.85rem 1rem;border-radius:6px;overflow-x:auto;line-height:1.55;margin:0 0 1rem;border:1px solid var(--subtle)}
+pre code{background:none;padding:0;font-size:.86rem;overflow-wrap:normal;white-space:pre}
+.math{font-family:"Times New Roman","STIX Two Math",serif;font-style:italic;white-space:nowrap}
+.math sup,.math sub{font-style:normal;font-size:.75em}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:.6rem;align-items:start;margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:.92rem}
+.nav .prev{text-align:left}.nav .next{text-align:right}.nav .home-link{text-align:center;white-space:nowrap}
+.nav .lbl{display:block;font-size:.78rem;color:var(--faint)}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline}
+.foot{margin-top:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:.75rem}
+.foot a{color:var(--muted)}
+@media (max-width:560px){body{font-size:15.5px}.page{padding:1rem .9rem 2.5rem}.nav{grid-template-columns:1fr 1fr}.nav .home-link{grid-column:1 / -1;grid-row:1;margin-bottom:.3rem}.lesson p{text-align:left}}
+</style>
+</head>
+<body id="top" class="">
+<div class="page">
+<header id="masthead">
+<div class="rule-double"></div>
+<h1 class="nameplate serif"><a href="../">每日午间 AI 小课堂</a></h1>
+<div class="rule-thick"></div>
+<div class="dateline"><span>午间 AI 进阶小课堂 · 第 6 期</span><span>2026年12月27日星期日</span><span>北京时间（UTC+8）</span></div>
+<div class="rule-thin"></div>
+<div class="motto">每天中午，一个深水区知识点</div>
+<div class="rule-double"></div>
+</header>
+<article class="lesson">
+<h1 class="title serif">MCP 生产级踩坑：工具爆炸下的动态发现与 Schema 工程</h1>
+<div class="lmeta"><span class="badge">L06</span> 第 6 期 · 2026年12月27日星期日</div>
+<p>接入三五个 MCP Server 后，工具总数很容易膨胀到上百个。很多团队觉得上下文窗口够大，直接把所有 <code>tools/list</code> 拍平塞给模型，但上线后很快会同时撞上三堵墙：首轮 Token 与 TTFT 暴涨、任意 Server 增删工具都会击穿顶层 Prefix Cache（和第 3 期同一根源），更隐蔽的是<strong>选型准确率非线性塌陷</strong>——当 <code>search_issues</code>、<code>list_issues</code>、<code>query_tickets</code> 这类近义工具并列出现时，模型开始张冠李戴、漏填必填项，甚至反复重试。</p>
+<p>根因出在协议习惯与模型解码机制的错配。一方面，不少 MCP Server 是后端 REST/RPC 接口的 1:1 透传，粒度过细且支持 <code>notifications/tools/list_changed</code> 动态变更；另一方面，模型做 Tool Call 同时依赖自然语言意图匹配和 JSON Schema 结构化约束（部分推理引擎会把 Schema 编译成 Grammar 状态机）。一旦 Schema 出现深层嵌套、复杂 <code>anyOf</code>/<code>oneOf</code>、无约束的 <code>Record&lt;string, any&gt;</code>，或把“字段 A 与 B 互斥”藏在长段 description 里，一次调用的语法合规率和参数正确率都会明显下滑。</p>
+<p>三条可落地的工程取舍：</p>
+<ol><li><strong>用“元工具 + 延迟加载”替代全量注册</strong>：顶层 <code>tools</code> 只放极少数高频稳定工具，加上 <code>find_tools(query)</code> 与统一执行代理（或按需拉取定义）。新发现的工具 Schema 通过 <code>tool_result</code> 注入对话尾部，而不是反复改写顶层 <code>tools</code> 数组——既把活跃工具数压低，又保住 Prefix Cache 命中率。</li><li><strong>在宿主/网关层做意图收敛，绝不盲目透传 <code>tools/list</code></strong>：不要把 1:1 的底层 CRUD 全部暴露给主循环。在 MCP Host 或聚合网关层按业务意图合并细粒度接口、剔除语义重叠工具，并把单次暴露给模型的活跃工具集尽量控制在 15–30 个以内；超出这个区间时，优先走检索路由或按领域拆给子 Agent 隔离。</li><li><strong>Schema 扁平化与防呆优先，同时管住返回值体积</strong>：能用扁平字段和明确 <code>enum</code> 表达的，绝不用多层嵌套和复杂 <code>oneOf</code>；把格式要求直接写进类型、枚举和简短示例，而不是堆砌几百字说明。另外，MCP 工具最容易被忽略的是“输出爆炸”——宿主侧应对返回体做字段裁剪、字节截断与分页游标封装，避免一次查询把整个工作记忆打穿。</li></ol>
+<p>你们接入二方或三方 MCP Server 时，目前是直接把 <code>tools/list</code> 全量透传给模型，还是已经在宿主侧做了一层工具裁剪与延迟发现？</p>
+<p>下一期讲 <strong>二方/三方异构 Agent 接入（A2A 与委派编排）</strong>：跨 Agent 的上下文裁剪边界、流式事件透传、鉴权隔离与分布式 Trace 归因。</p>
+</article>
+<nav class="nav"><div class="prev"><a href="L05.html"><span class="lbl">← 上一期</span>L05 · 桌面端 Agent 进程拓扑：Local Daemon + Webview 与云端沙箱的边界</a></div><div class="home-link"><a href="../">返回目录</a></div><div class="next"></div></nav>
+<div class="foot"><span>每日午间 AI 小课堂</span><a href="#top">回到顶部</a></div>
+</div>
+</body>
+</html>
