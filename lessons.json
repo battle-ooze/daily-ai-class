@@ -1,5 +1,13 @@
 [
   {
+    "id": "L08",
+    "number": 8,
+    "date": "2026-12-29",
+    "title": "ADE 核心设计：Trajectory 回放、确定性 Tool Mock 与策略 Diff 调试",
+    "summary": "拆解传统调试手段在 Agent 研发中失灵的根因，从不可变 Trajectory 事件账本、Record-Replay 确定性 Tool Mock 层与 Step 级分叉 Diff 调试切入，给出三条可落地的 ADE 架构取舍。",
+    "path": "lessons/L08.html"
+  },
+  {
     "id": "L07",
     "number": 7,
     "date": "2026-12-28",
