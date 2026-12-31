@@ -19,7 +19,7 @@
 - [x] L09：Human-in-the-Loop 审批流与策略引擎——同步阻塞 vs 异步挂起、批量审批聚合、以及基于分类器的动态风险分级
 
 ### 模块三：Agent 内部上下文与执行引擎
-- [ ] L10：Rolling Compaction 与工作记忆分层——压缩时机、不可丢弃锚点（路径/ID/报错）与防止多轮摘要后的“信息漂移”
+- [x] L10：Rolling Compaction 与工作记忆分层——压缩时机、不可丢弃锚点（路径/ID/报错）与防止多轮摘要后的“信息漂移”
 - [ ] L11：Structured Output 与 Grammar-Constrained Decoding——强约束 Schema 对推理质量的隐性伤害及工程规避方式
 - [ ] L12：子 Agent 编排与 Cancellation 传播——上下文隔离 vs 共享的决策边界、并发子任务收敛与用户中断时的全链路级联取消
 
@@ -53,3 +53,4 @@
 | 2026-12-28 | 第 7 期 | L07 | 二方/三方异构 Agent 接入：A2A 委派边界、事件透传与 Trace 归因 | 拆解将异构 Agent 封装为同步 Tool 或全量透传历史的痛点，基于 A2A 异步 Task 状态机分析控制面、数据流面与信任面；给出最小任务简报+Artifact 回写、Adapter 事件归一与 input-required 挂起契约、OBO 窄权限下推与 Trace/预算穿透三条工程取舍。 |
 | 2026-12-29 | 第 8 期 | L08 | ADE 核心设计：Trajectory 回放、确定性 Tool Mock 与策略 Diff 调试 | 拆解传统断点/日志在多轮非确定性 Agent 调试中失灵的根因，提出不可变 Trajectory 账本、Record-Replay 拦截层与 Fork & Diff 工作台三层架构；给出按副作用分级 Mock、Step 级 Time-Travel Fork 聚焦首个分叉点、线上 Trace 一键沉淀为回归集三条工程取舍。 |
 | 2026-12-30 | 第 9 期 | L09 | Human-in-the-Loop 审批流与策略引擎：异步挂起、动态分级与防疲劳设计 | 拆解同步阻塞与静态黑名单引发的 Worker 占死、连环弹窗与审批疲劳，提出策略决策点（PDP）+ 异步挂起状态机；给出异步挂起与参数哈希防 TOCTOU、L1 规则/AST→L2 轻量分类器→L3 人工审批三层动态分级、按 Turn 批量聚合与窄作用域临时租约三条工程取舍。 |
+| 2026-12-31 | 第 10 期 | L10 | Rolling Compaction 与工作记忆分层：压缩时机、硬锚点与防信息漂移 | 拆解滑窗截断击穿 Prefix Cache 与多轮自由摘要导致信息漂移的根因，提出不可变账本上的四层工作记忆投影模型；给出双水位线批量压缩与 Turn 边界对齐、硬锚点结构化抽取防递归失真、大载荷外部化句柄回查三条工程取舍。 |
