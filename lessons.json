@@ -1,5 +1,13 @@
 [
   {
+    "id": "L11",
+    "number": 11,
+    "date": "2027-01-01",
+    "title": "Structured Output 与 Grammar-Constrained Decoding：强约束如何隐性伤推理及工程规避",
+    "summary": "拆解 Grammar-Constrained Decoding 的词表掩码机制，定位强 Schema 约束导致过早承诺、分词错位与分布扭曲的根因，给出推理与格式化解耦、扁平骨架加后置校验、隔离动态枚举保 Grammar Cache 三条工程取舍。",
+    "path": "lessons/L11.html"
+  },
+  {
     "id": "L10",
     "number": 10,
     "date": "2026-12-31",

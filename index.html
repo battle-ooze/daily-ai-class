@@ -67,15 +67,16 @@ pre code{background:none;padding:0;font-size:.86rem;overflow-wrap:normal;white-s
 <div class="rule-double"></div>
 <h1 class="nameplate serif">每日午间 AI 小课堂</h1>
 <div class="rule-thick"></div>
-<div class="dateline"><span>共 10 期</span><span>课程目录</span><span>北京时间（UTC+8）</span></div>
+<div class="dateline"><span>共 11 期</span><span>课程目录</span><span>北京时间（UTC+8）</span></div>
 <div class="rule-thin"></div>
 <div class="motto">每天中午，一个深水区知识点</div>
 <div class="rule-double"></div>
 </header>
 <p class="intro">每天中午一期，每期讲透一个深水区知识点：聚焦 Agent 前端与桌面端架构、Agent 内部引擎、二方/三方 Agent 集成与 ADE 工具链、Browser Use、Computer Use 与 Personal Agent，侧重架构设计、协议细节、底层机制、踩坑与工程取舍。</p>
 <h2 class="dept">最新一期</h2>
-<div class="latest"><div class="k">午间 AI 进阶小课堂 · 第 10 期</div><div class="archive"><div class="t serif"><a href="lessons/L10.html">L10 · Rolling Compaction 与工作记忆分层：压缩时机、硬锚点与防信息漂移</a></div><div class="meta">2026年12月31日星期四</div><div class="s">拆解长程 Agent 滑窗截断与多轮自由摘要导致 KV Cache 击穿及“信息漂移”的根因，从工作记忆分层与不可变账本投影机制切入，给出双水位线批量触发、硬锚点结构化抽取与大输出外部化三条工程取舍。</div></div></div>
+<div class="latest"><div class="k">午间 AI 进阶小课堂 · 第 11 期</div><div class="archive"><div class="t serif"><a href="lessons/L11.html">L11 · Structured Output 与 Grammar-Constrained Decoding：强约束如何隐性伤推理及工程规避</a></div><div class="meta">2027年1月1日星期五</div><div class="s">拆解 Grammar-Constrained Decoding 的词表掩码机制，定位强 Schema 约束导致过早承诺、分词错位与分布扭曲的根因，给出推理与格式化解耦、扁平骨架加后置校验、隔离动态枚举保 Grammar Cache 三条工程取舍。</div></div></div>
 <h2 class="dept">已发布课程</h2><ul class="archive">
+<li><div class="meta"><span class="badge">第 11 期</span><span class="badge">L11</span><span>2027年1月1日星期五</span></div><div class="t serif"><a href="lessons/L11.html">Structured Output 与 Grammar-Constrained Decoding：强约束如何隐性伤推理及工程规避</a></div><div class="s">拆解 Grammar-Constrained Decoding 的词表掩码机制，定位强 Schema 约束导致过早承诺、分词错位与分布扭曲的根因，给出推理与格式化解耦、扁平骨架加后置校验、隔离动态枚举保 Grammar Cache 三条工程取舍。</div></li>
 <li><div class="meta"><span class="badge">第 10 期</span><span class="badge">L10</span><span>2026年12月31日星期四</span></div><div class="t serif"><a href="lessons/L10.html">Rolling Compaction 与工作记忆分层：压缩时机、硬锚点与防信息漂移</a></div><div class="s">拆解长程 Agent 滑窗截断与多轮自由摘要导致 KV Cache 击穿及“信息漂移”的根因，从工作记忆分层与不可变账本投影机制切入，给出双水位线批量触发、硬锚点结构化抽取与大输出外部化三条工程取舍。</div></li>
 <li><div class="meta"><span class="badge">第 9 期</span><span class="badge">L09</span><span>2026年12月30日星期三</span></div><div class="t serif"><a href="lessons/L09.html">Human-in-the-Loop 审批流与策略引擎：异步挂起、动态分级与防疲劳设计</a></div><div class="s">拆解同步阻塞与静态黑名单在生产级 Agent 审批中的失灵根因，从策略决策点（PDP）与异步挂起/恢复状态机切入，给出防 TOCTOU 校验、分层动态风控与批量聚合/窄租约三条工程取舍。</div></li>
 <li><div class="meta"><span class="badge">第 8 期</span><span class="badge">L08</span><span>2026年12月29日星期二</span></div><div class="t serif"><a href="lessons/L08.html">ADE 核心设计：Trajectory 回放、确定性 Tool Mock 与策略 Diff 调试</a></div><div class="s">拆解传统调试手段在 Agent 研发中失灵的根因，从不可变 Trajectory 事件账本、Record-Replay 确定性 Tool Mock 层与 Step 级分叉 Diff 调试切入，给出三条可落地的 ADE 架构取舍。</div></li>
@@ -89,7 +90,6 @@ pre code{background:none;padding:0;font-size:.86rem;overflow-wrap:normal;white-s
 </ul>
 <h2 class="dept">后续进阶主线预告</h2><div class="plan">
 <h3>模块三：Agent 内部上下文与执行引擎</h3><ul>
-<li><span class="id">L11</span>Structured Output 与 Grammar-Constrained Decoding——强约束 Schema 对推理质量的隐性伤害及工程规避方式</li>
 <li><span class="id">L12</span>子 Agent 编排与 Cancellation 传播——上下文隔离 vs 共享的决策边界、并发子任务收敛与用户中断时的全链路级联取消</li>
 </ul>
 <h3>模块四：Browser Use 深度工程</h3><ul>
